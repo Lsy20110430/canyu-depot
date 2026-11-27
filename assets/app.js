@@ -19,7 +19,7 @@ const TAG_CLASSES = {
   '梯子': 'tag-ladder',
   '玩机工具': 'tag-devicetool',
   'root': 'tag-root',
-  '无root': 'tag-noroot',
+  '免root': 'tag-noroot',
   '其他': 'tag-other'
 };
 
