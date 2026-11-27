@@ -26,5 +26,26 @@
     "tags": ["玩机工具", "免root"],
     "downloadUrl": "http://5.175.222.202:31430/data/Shizuku.apk",
     "date": "2026-11-27"
+  },
+  {
+    "name": "Folia",
+    "description": "Folia 是一款以全屏沉浸式歌词为核心的开源音乐播放器，支持网易云、QQ音乐、酷狗及本地音乐库，提供智能歌词匹配与 AI 主题生成。主要面向桌面端（Windows/macOS/Linux），该移动端为社区移植版本。",
+    "tags": ["优质软件"],
+    "downloadUrl": "http://5.175.222.202:31430/data/Folia.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "KA Music",
+    "description": "KA Music 是一款基于 Flutter 开发的开源第三方音乐客户端，采用 MIT 协议，无广告。它通过第三方接口获取数据，支持酷狗与网易云双源搜索、多音质播放及跨平台歌单导入，仅供学习交流使用。",
+    "tags": ["优质软件"],
+    "downloadUrl": "http://5.175.222.202:31430/data/KA_Music.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "MT管理器",
+    "description": "MT管理器是一款Android平台的文件管理与APK逆向修改工具，由南京州游网络科技有限公司开发。它以双窗口操作模式为特色，除基础文件管理外，还集成DEX/ARSC编辑、APK签名与去校验等逆向功能。",
+    "tags": ["管理器", "玩机工具", "免root"],
+    "downloadUrl": "http://5.175.222.202:31430/data/MT管理器.apk",
+    "date": "2026-11-28"
   }
 ]
