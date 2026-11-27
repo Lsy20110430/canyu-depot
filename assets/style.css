@@ -232,20 +232,18 @@ code {
 }
 
 /* 标签配色（与录入说明.txt 的标签类名表一一对应） */
-.chip.tag-manager     { background: #eaf1fa; border-color: #cfe0ee; color: #2c5f8a; }
-.chip.tag-manager .chip-n { color: #6f8fa8; }
-.chip.tag-flashtool   { background: #fdeee8; border-color: #f5d6c8; color: #a8442a; }
-.chip.tag-flashtool .chip-n { color: #bb8375; }
-.chip.tag-ladder      { background: #e6f4f1; border-color: #c8e8e0; color: #2a7a72; }
-.chip.tag-ladder .chip-n { color: #6d9c95; }
-.chip.tag-devicetool  { background: #e9f4ec; border-color: #cde6d6; color: #2f7a4a; }
-.chip.tag-devicetool .chip-n { color: #6f9c80; }
-.chip.tag-root        { background: #fbe9ea; border-color: #f0d2d5; color: #a33a44; }
-.chip.tag-root .chip-n { color: #c1828b; }
-.chip.tag-noroot      { background: #eef1f5; border-color: #dde3eb; color: #5a6b7d; }
-.chip.tag-noroot .chip-n { color: #8b99a9; }
-.chip.tag-other       { background: #f2f4f7; border-color: #e4e8ee; color: #6b7a8d; }
-.chip.tag-other .chip-n { color: #9aa7b5; }
+.chip.tag-manager     { background: #fdf6d9; border-color: #f0e2a8; color: #8a6d0a; }
+.chip.tag-manager .chip-n { color: #b3a05a; }
+.chip.tag-flashtool   { background: #fdeee0; border-color: #f6d9bd; color: #a85a1f; }
+.chip.tag-flashtool .chip-n { color: #bb8a5c; }
+.chip.tag-devicetool  { background: #e3f4e7; border-color: #c2e6cc; color: #1e6f38; }
+.chip.tag-devicetool .chip-n { color: #5f9273; }
+.chip.tag-root        { background: #fbe6e6; border-color: #f2c9c9; color: #b02b2b; }
+.chip.tag-root .chip-n { color: #c07575; }
+.chip.tag-noroot      { background: #e3ecf8; border-color: #c4d6ee; color: #2856a8; }
+.chip.tag-noroot .chip-n { color: #6b86b3; }
+.chip.tag-other       { background: #e2f5f6; border-color: #bfe6ea; color: #11707a; }
+.chip.tag-other .chip-n { color: #5f9ca4; }
 
 .chip.is-active {
   background: var(--accent);
@@ -322,13 +320,12 @@ code {
   white-space: nowrap;
 }
 
-.chip-tag.tag-manager     { background: #eef4fa; color: #2c5f8a; }
-.chip-tag.tag-flashtool   { background: #fdf0ea; color: #a8442a; }
-.chip-tag.tag-ladder      { background: #eaf6f3; color: #2a7a72; }
-.chip-tag.tag-devicetool  { background: #eef7f0; color: #2f7a4a; }
-.chip-tag.tag-root        { background: #fdf1f2; color: #a33a44; }
-.chip-tag.tag-noroot      { background: #f2f5f8; color: #5a6b7d; }
-.chip-tag.tag-other      { background: #f3f5f7; color: #6b7a8d; }
+.chip-tag.tag-manager     { background: #fbf2c8; color: #8a6d0a; }
+.chip-tag.tag-flashtool   { background: #fbe8d3; color: #a85a1f; }
+.chip-tag.tag-devicetool  { background: #dff2e3; color: #1e6f38; }
+.chip-tag.tag-root        { background: #fbe0e0; color: #b02b2b; }
+.chip-tag.tag-noroot      { background: #dee9f8; color: #2856a8; }
+.chip-tag.tag-other      { background: #dcf2f4; color: #11707a; }
 
 .file-actions {
   display: flex;

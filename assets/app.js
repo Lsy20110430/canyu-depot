@@ -16,11 +16,10 @@ const CONFIG = {
 const TAG_CLASSES = {
   '管理器': 'tag-manager',
   '刷机工具': 'tag-flashtool',
-  '梯子': 'tag-ladder',
   '玩机工具': 'tag-devicetool',
   'root': 'tag-root',
   '免root': 'tag-noroot',
-  '其他': 'tag-other'
+  '优质软件': 'tag-other'
 };
 
 /* ---------------- DOM ---------------- */
@@ -176,20 +175,20 @@ function getResults() {
 function renderTags() {
   const counts = new Map();
   DATA.forEach((e) => e.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
-  const all = Array.from(counts.entries())
-    .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], 'zh'));
 
   const chips = [
     '<button class="chip' + (activeTag === '' ? ' is-active' : '') +
     '" type="button" data-tag="">全部</button>'
   ];
 
-  all.forEach(([tag, count]) => {
+  // 固定按映射表顺序渲染全部标签，即使当前没有文件带它，也始终显示（计数为 0）
+  Object.keys(TAG_CLASSES).forEach((tag) => {
     chips.push(
       '<button class="chip ' + tagClass(tag) +
       (activeTag === tag ? ' is-active' : '') +
       '" type="button" data-tag="' + esc(tag) + '">' +
-      esc(tag) + '<span class="chip-n">' + count + '</span></button>'
+      esc(tag) + '<span class="chip-n">' + (counts.get(tag) || 0) +
+      '</span></button>'
     );
   });
 
