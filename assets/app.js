@@ -14,13 +14,12 @@ const CONFIG = {
 
 /* 标签名 -> CSS 类名，与《录入说明.txt》中的标签类名表保持一致 */
 const TAG_CLASSES = {
-  '电脑游戏': 'tag-pcgame',
-  '手机游戏': 'tag-mobilegame',
-  '原版': 'tag-vanilla',
-  '已修改': 'tag-modified',
-  '辅助插件': 'tag-plugin',
-  '游戏辅助': 'tag-assist',
-  '手机软件': 'tag-app',
+  '管理器': 'tag-manager',
+  '刷机工具': 'tag-flashtool',
+  '梯子': 'tag-ladder',
+  '玩机工具': 'tag-devicetool',
+  'root': 'tag-root',
+  '无root': 'tag-noroot',
   '其他': 'tag-other'
 };
 
