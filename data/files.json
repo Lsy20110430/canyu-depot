@@ -1,10 +1,10 @@
 [
   {
-    "name": "SukiSU_Ultra",
-    "description": "SukiSU Ultra 是一款基于 KernelSU 分叉的 Android 内核级 Root 管理器，支持 GKI 与非 GKI 设备（最低 4.14+）。它提供 App Profile 按应用精细控制权限，并集成 KPM 内核模块支持，适合需要底层定制与 Root 隐藏的用户。",
+    "name": "SukiSU_Nova",
+    "description": "SukiSU_Novo 原名：SukiSU_Ultra，是一款基于 KernelSU 分叉的 Android 内核级 Root 管理器，支持 GKI 与非 GKI 设备（最低 4.14+）。它提供 App Profile 按应用精细控制权限，并集成 KPM 内核模块支持，适合需要底层定制与 Root 隐藏的用户。",
     "tags": ["管理器", "玩机工具", "root"],
-    "downloadUrl": "http://5.175.222.202:31430/data/SukiSU_Ultra.apk",
-    "date": "2026-11-27"
+    "downloadUrl": "http://5.175.222.202:31430/data/SukiSU_Nova.apk",
+    "date": "2026-11-28"
   },
   {
     "name": "KernelSU",
