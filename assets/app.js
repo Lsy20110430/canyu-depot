@@ -212,8 +212,7 @@ function renderList() {
 
   if (!DATA.length) {
     listEl.innerHTML =
-      '<div class="empty"><p>仓库还是空的。</p><p>按 <code>录入说明.txt</code> 里的框架，' +
-      '把条目写进 <code>data/files.json</code> 后刷新即可。</p></div>';
+      '<div class="empty"><p>未索取到文件，如不是网络问题，请联系管理员咨询</p></div>';
     return;
   }
 
