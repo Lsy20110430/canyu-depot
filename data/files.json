@@ -12,5 +12,19 @@
     "tags": ["管理器", "玩机工具", "root"],
     "downloadUrl": "http://5.175.222.202:31430/data/KernelSU.apk",
     "date": "2026-11-27"
+  },
+  {
+    "name": "橘子7·提权",
+    "description": "橘子7·提权 是一款针对 vivo OriginOS 7 系统适配的临时 Root 工具，原理与其他同类工具一致，均利用系统漏洞获取临时权限，重启后失效，免解锁 BL，适合需要短期提权调试的用户。",
+    "tags": ["刷机工具", "root"],
+    "downloadUrl": "http://5.175.222.202:31430/data/橘子7·提权.apk",
+    "date": "2026-11-27"
+  },
+  {
+    "name": "Shizuku",
+    "description": "Shizuku 是一款开源工具，通过 ADB 或 Root 启动一个服务进程，让普通应用间接获得 ADB 级别的系统 API 调用能力。它本身不破解系统，需每次重启后重新激活，适合免 Root 场景下的应用管理、权限控制等需求。",
+    "tags": ["玩机工具", "无root"],
+    "downloadUrl": "http://5.175.222.202:31430/data/Shizuku.apk",
+    "date": "2026-11-27"
   }
 ]
