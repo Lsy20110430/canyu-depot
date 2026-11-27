@@ -121,16 +121,10 @@ function scoreField(kw, text) {
 function scoreEntry(entry, kws) {
   if (!kws.length) return 0;
   const name = entry.name.toLowerCase();
-  const desc = entry.description.toLowerCase();
-  const tags = entry.tags.join(' ').toLowerCase();
   let total = 0;
 
   for (const kw of kws) {
-    let best = Math.max(
-      scoreField(kw, name),
-      scoreField(kw, tags) * 1.5,
-      scoreField(kw, desc)
-    );
+    const best = scoreField(kw, name);
     if (best < 0) return -1;
     total += best;
   }
@@ -235,7 +229,7 @@ function renderList() {
       : '';
 
     const descHtml = e.description
-      ? '<p class="file-desc">' + highlight(e.description, kws) + '</p>'
+      ? '<p class="file-desc">' + esc(e.description) + '</p>'
       : '<p class="file-desc file-desc-empty">暂无简介</p>';
 
     const anim = animate ? ' is-in' : '';
