@@ -34,6 +34,41 @@ const clearSearchBtn = $('#clearSearch');
 const modal = $('#modal');
 const toastEl = $('#toast');
 
+/* ---------------- 主题切换（深 / 浅） ---------------- */
+(function initTheme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+
+  function apply(theme) {
+    root.dataset.theme = theme;
+    if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+
+  // 优先级：localStorage 显式选择 > 跟随系统
+  const saved = localStorage.getItem('cang-theme');
+  const prefersDark = window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  apply(saved || (prefersDark ? 'dark' : 'light'));
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('cang-theme', next); } catch (_) {}
+    });
+  }
+
+  // 系统主题变化时，若用户未手动选过则跟随
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)')
+      .addEventListener('change', (e) => {
+        if (!localStorage.getItem('cang-theme')) {
+          apply(e.matches ? 'dark' : 'light');
+        }
+      });
+  }
+})();
+
 /* ---------------- 状态 ---------------- */
 let DATA = [];
 let activeTag = '';
