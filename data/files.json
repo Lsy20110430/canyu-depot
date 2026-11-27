@@ -23,7 +23,7 @@
   {
     "name": "Shizuku",
     "description": "Shizuku 是一款开源工具，通过 ADB 或 Root 启动一个服务进程，让普通应用间接获得 ADB 级别的系统 API 调用能力。它本身不破解系统，需每次重启后重新激活，适合免 Root 场景下的应用管理、权限控制等需求。",
-    "tags": ["玩机工具", "无root"],
+    "tags": ["玩机工具", "免root"],
     "downloadUrl": "http://5.175.222.202:31430/data/Shizuku.apk",
     "date": "2026-11-27"
   }
