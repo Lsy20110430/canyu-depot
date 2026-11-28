@@ -594,6 +594,30 @@ mark {
 .site-footer p { margin: 0 0 4px; }
 .site-footer p:last-child { margin-bottom: 0; }
 .site-footer .legal { color: var(--muted); }
+.site-footer .contact {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* 头部赞助入口：文字链接，简洁可点但不抢视觉焦点 */
+.header-link {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+  padding: 5px 4px;
+  flex: none;
+  transition: color .15s, border-color .15s;
+}
+
+.header-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.header-link:active { opacity: .8; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 620px) {
