@@ -55,7 +55,32 @@
     </div>
   </section>
 
-  <section class="tags-bar" id="tagsBar" aria-label="标签筛选"></section>
+  <section class="filter-bar" aria-label="分类与设备筛选">
+    <div class="filter-group">
+      <span class="filter-label">类别</span>
+      <div class="select" data-select="tag">
+        <button class="select-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="select-text">全部</span>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="select-menu" hidden></ul>
+      </div>
+    </div>
+    <div class="filter-group filter-group-right">
+      <span class="filter-label">设备</span>
+      <div class="select" data-select="device">
+        <button class="select-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="select-text">全部</span>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="select-menu" hidden></ul>
+      </div>
+    </div>
+  </section>
 
   <section class="list" id="list" aria-live="polite"></section>
 
