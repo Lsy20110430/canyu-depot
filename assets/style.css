@@ -19,6 +19,7 @@
   --t-root-bg: #fbe0e0;   --t-root-fg: #b02b2b;
   --t-noroot-bg: #dee9f8; --t-noroot-fg: #2856a8;
   --t-other-bg: #dcf2f4;  --t-other-fg: #11707a;
+  --t-assist-bg: #efe7fa;  --t-assist-fg: #6a3fb0;
 
   /* 其它可随主题变化的辅助色 */
   --hover: #f8fafc;
@@ -50,6 +51,7 @@ html[data-theme="dark"] {
   --t-root-bg: #331b1c;    --t-root-fg: #d97a7a;
   --t-noroot-bg: #1a2436;  --t-noroot-fg: #7da0d8;
   --t-other-bg: #123037;   --t-other-fg: #57b0ba;
+  --t-assist-bg: #241a38;  --t-assist-fg: #b28ae0;
 
   --hover: #1d2530;
   --mark: #3a3216;
@@ -334,6 +336,8 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .chip.tag-noroot .chip-n { color: var(--t-noroot-fg); opacity: .7; }
 .chip.tag-other       { background: var(--t-other-bg); border-color: var(--t-other-bg); color: var(--t-other-fg); }
 .chip.tag-other .chip-n { color: var(--t-other-fg); opacity: .7; }
+.chip.tag-assist      { background: var(--t-assist-bg); border-color: var(--t-assist-bg); color: var(--t-assist-fg); }
+.chip.tag-assist .chip-n { color: var(--t-assist-fg); opacity: .7; }
 
 .chip.is-active {
   background: var(--accent);
@@ -416,6 +420,7 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .chip-tag.tag-root        { background: var(--t-root-bg); color: var(--t-root-fg); }
 .chip-tag.tag-noroot      { background: var(--t-noroot-bg); color: var(--t-noroot-fg); }
 .chip-tag.tag-other      { background: var(--t-other-bg); color: var(--t-other-fg); }
+.chip-tag.tag-assist      { background: var(--t-assist-bg); color: var(--t-assist-fg); }
 
 .file-actions {
   display: flex;

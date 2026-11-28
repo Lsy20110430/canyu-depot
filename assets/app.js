@@ -19,6 +19,7 @@ const TAG_CLASSES = {
   '玩机工具': 'tag-devicetool',
   'root': 'tag-root',
   '免root': 'tag-noroot',
+  '游戏辅助': 'tag-assist',
   '优质软件': 'tag-other'
 };
 
