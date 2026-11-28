@@ -20,14 +20,17 @@ const TAG_CLASSES = {
   'root': 'tag-root',
   '免root': 'tag-noroot',
   '游戏辅助': 'tag-assist',
-  '优质软件': 'tag-other'
+  '优质软件': 'tag-other',
+  '手机': 'tag-phone',
+  '电脑': 'tag-pc'
 };
 
 /* ---------------- DOM ---------------- */
 const $ = (sel) => document.querySelector(sel);
 
 const listEl = $('#list');
-const tagsBar = $('#tagsBar');
+const tagSelect = $('[data-select="tag"]');
+const deviceSelect = $('[data-select="device"]');
 const countEl = $('#countText');
 const resetBtn = $('#resetFilter');
 const searchInput = $('#searchInput');
@@ -73,6 +76,7 @@ const toastEl = $('#toast');
 /* ---------------- 状态 ---------------- */
 let DATA = [];
 let activeTag = '';
+let activeDevice = '';
 let keyword = '';
 let current = null;
 let toastTimer = null;
@@ -191,6 +195,9 @@ function getResults() {
   if (activeTag) {
     rows = rows.filter((row) => row.entry.tags.includes(activeTag));
   }
+  if (activeDevice) {
+    rows = rows.filter((row) => row.entry.tags.includes(activeDevice));
+  }
 
   rows.sort((a, b) => {
     if (kws.length) return b.score - a.score;
@@ -202,32 +209,66 @@ function getResults() {
 }
 
 /* ---------------- 渲染 ---------------- */
-function renderTags() {
+function setSelectText(wrap, text) {
+  wrap.querySelector('.select-text').textContent = text;
+}
+
+function renderFilters() {
   const counts = new Map();
   DATA.forEach((e) => e.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
 
-  const chips = [
-    '<button class="chip' + (activeTag === '' ? ' is-active' : '') +
-    '" type="button" data-tag="">全部</button>'
-  ];
-
-  // 固定按映射表顺序渲染全部标签，即使当前没有文件带它，也始终显示（计数为 0）
+  // 类别下拉：全部 + 全部标签（带计数），固定按映射表顺序，无文件的标签也显示（计数 0）
+  const tagMenu = tagSelect.querySelector('.select-menu');
+  const tagOpts = [{ v: '', label: '全部', n: DATA.length }];
   Object.keys(TAG_CLASSES).forEach((tag) => {
-    chips.push(
-      '<button class="chip ' + tagClass(tag) +
-      (activeTag === tag ? ' is-active' : '') +
-      '" type="button" data-tag="' + esc(tag) + '">' +
-      esc(tag) + '<span class="chip-n">' + (counts.get(tag) || 0) +
-      '</span></button>'
-    );
+    tagOpts.push({ v: tag, label: tag, n: counts.get(tag) || 0 });
   });
+  tagMenu.innerHTML = tagOpts.map((o) =>
+    '<li data-value="' + esc(o.v) + '"' + (activeTag === o.v ? ' class="is-active"' : '') + '>' +
+    esc(o.label) + '<span class="menu-count">' + o.n + '</span></li>'
+  ).join('');
+  setSelectText(tagSelect, activeTag === '' ? '全部' : activeTag);
 
-  tagsBar.innerHTML = chips.join('');
+  // 设备下拉：全部 / 手机 / 电脑
+  const devMenu = deviceSelect.querySelector('.select-menu');
+  const devOpts = [{ v: '', label: '全部' }, { v: '手机', label: '手机' }, { v: '电脑', label: '电脑' }];
+  devMenu.innerHTML = devOpts.map((o) =>
+    '<li data-value="' + esc(o.v) + '"' + (activeDevice === o.v ? ' class="is-active"' : '') + '>' +
+    esc(o.label) + '</li>'
+  ).join('');
+  setSelectText(deviceSelect, activeDevice === '' ? '全部' : activeDevice);
+}
+
+function closeAllSelects() {
+  document.querySelectorAll('.select').forEach((w) => {
+    w.querySelector('.select-menu').hidden = true;
+    w.querySelector('.select-btn').setAttribute('aria-expanded', 'false');
+  });
+}
+
+function bindSelect(wrap, setVal, onChange) {
+  const btn = wrap.querySelector('.select-btn');
+  const menu = wrap.querySelector('.select-menu');
+  btn.addEventListener('click', () => {
+    const willOpen = menu.hidden;
+    closeAllSelects();
+    if (willOpen) {
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+  menu.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    setVal(li.getAttribute('data-value'));
+    closeAllSelects();
+    onChange();
+  });
 }
 
 function renderList() {
   const items = getResults();
-  const filtering = keyword.trim() !== '' || activeTag !== '';
+  const filtering = keyword.trim() !== '' || activeTag !== '' || activeDevice !== '';
 
   const countText = '共 ' + DATA.length + ' 个文件 · 当前显示 ' + items.length + ' 个';
   if (countEl.textContent !== countText) {
@@ -284,7 +325,7 @@ function renderList() {
 }
 
 function renderAll() {
-  renderTags();
+  renderFilters();
   renderList();
 }
 
@@ -449,19 +490,19 @@ function bindEvents() {
 
   resetBtn.addEventListener('click', () => {
     activeTag = '';
+    activeDevice = '';
     keyword = '';
     searchInput.value = '';
     clearSearchBtn.hidden = true;
     renderAll();
   });
 
-  tagsBar.addEventListener('click', (ev) => {
-    const chip = ev.target.closest('.chip');
-    if (!chip) return;
-    const tag = chip.getAttribute('data-tag');
-    // 单选：点「全部」或已选中的标签就取消筛选，点别的标签则替换掉当前选中
-    activeTag = (activeTag === tag) ? '' : tag;
-    renderAll();
+  bindSelect(tagSelect, (v) => { activeTag = v; }, () => renderAll());
+  bindSelect(deviceSelect, (v) => { activeDevice = v; }, () => renderAll());
+
+  // 点外部关闭所有下拉菜单
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.select')) closeAllSelects();
   });
 
   listEl.addEventListener('click', (ev) => {
@@ -517,7 +558,10 @@ async function loadData() {
       ' 请通过本地 HTTP 服务打开本页（如 <code>python3 -m http.server</code>），' +
       '并确认 <code>' + esc(CONFIG.dataUrl) + '</code> 存在。</p></div>';
     countEl.textContent = '数据未加载';
-    tagsBar.innerHTML = '';
+    tagSelect.querySelector('.select-menu').innerHTML = '';
+    deviceSelect.querySelector('.select-menu').innerHTML = '';
+    setSelectText(tagSelect, '全部');
+    setSelectText(deviceSelect, '全部');
     return false;
   }
   return true;

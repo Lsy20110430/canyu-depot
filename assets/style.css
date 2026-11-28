@@ -20,6 +20,8 @@
   --t-noroot-bg: #dee9f8; --t-noroot-fg: #2856a8;
   --t-other-bg: #dcf2f4;  --t-other-fg: #11707a;
   --t-assist-bg: #efe7fa;  --t-assist-fg: #6a3fb0;
+  --t-phone-bg: #fde2f0;  --t-phone-fg: #b03078;
+  --t-pc-bg: #e3eaf5;     --t-pc-fg: #2c4a72;
 
   /* 其它可随主题变化的辅助色 */
   --hover: #f8fafc;
@@ -52,6 +54,8 @@ html[data-theme="dark"] {
   --t-noroot-bg: #1a2436;  --t-noroot-fg: #7da0d8;
   --t-other-bg: #123037;   --t-other-fg: #57b0ba;
   --t-assist-bg: #241a38;  --t-assist-fg: #b28ae0;
+  --t-phone-bg: #3a1d2a;   --t-phone-fg: #e87a9e;
+  --t-pc-bg: #1a2334;      --t-pc-fg: #8aa4cc;
 
   --hover: #1d2530;
   --mark: #3a3216;
@@ -338,6 +342,10 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .chip.tag-other .chip-n { color: var(--t-other-fg); opacity: .7; }
 .chip.tag-assist      { background: var(--t-assist-bg); border-color: var(--t-assist-bg); color: var(--t-assist-fg); }
 .chip.tag-assist .chip-n { color: var(--t-assist-fg); opacity: .7; }
+.chip.tag-phone      { background: var(--t-phone-bg); border-color: var(--t-phone-bg); color: var(--t-phone-fg); }
+.chip.tag-phone .chip-n { color: var(--t-phone-fg); opacity: .7; }
+.chip.tag-pc        { background: var(--t-pc-bg); border-color: var(--t-pc-bg); color: var(--t-pc-fg); }
+.chip.tag-pc .chip-n { color: var(--t-pc-fg); opacity: .7; }
 
 .chip.is-active {
   background: var(--accent);
@@ -346,6 +354,143 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 }
 
 .chip.is-active .chip-n { color: rgba(255, 255, 255, .75); }
+
+/* ---------- 筛选下拉条（类别 + 设备） ---------- */
+.filter-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  animation: fadeIn .45s ease .06s both;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group-right {
+  margin-left: auto;
+}
+
+.filter-label {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- 自定义下拉 ---------- */
+.select {
+  position: relative;
+  display: inline-block;
+}
+
+.select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 130px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.select-btn:hover { border-color: var(--line-strong); }
+
+.select-btn:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 110, 165, .12);
+}
+
+.select-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.select-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex: none;
+  transition: transform .2s ease;
+}
+
+.select-btn[aria-expanded="true"] .select-arrow {
+  transform: rotate(180deg);
+}
+
+.select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  max-height: 280px;
+  overflow-y: auto;
+  animation: menuIn .16s ease both;
+}
+
+.select-menu[hidden] { display: none; }
+
+.select-menu li {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .12s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-menu li:hover { background: var(--hover); }
+
+.select-menu li.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.select-menu li .menu-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.select-menu li.is-active .menu-count {
+  color: var(--accent);
+  opacity: .8;
+}
+
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
 
 /* ---------- 文件列表 ---------- */
 .list {
@@ -421,6 +566,8 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .chip-tag.tag-noroot      { background: var(--t-noroot-bg); color: var(--t-noroot-fg); }
 .chip-tag.tag-other      { background: var(--t-other-bg); color: var(--t-other-fg); }
 .chip-tag.tag-assist      { background: var(--t-assist-bg); color: var(--t-assist-fg); }
+.chip-tag.tag-phone      { background: var(--t-phone-bg); color: var(--t-phone-fg); }
+.chip-tag.tag-pc        { background: var(--t-pc-bg); color: var(--t-pc-fg); }
 
 .file-actions {
   display: flex;
