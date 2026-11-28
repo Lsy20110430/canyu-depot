@@ -47,5 +47,12 @@
     "tags": ["管理器", "玩机工具", "免root"],
     "downloadUrl": "http://5.175.222.202:31430/data/MT管理器.apk",
     "date": "2026-11-28"
+  },
+  {
+    "name": "Nagram",
+    "description": "Nagram 是一款基于 Telegram 的第三方即时通讯客户端，并非 Telegram 官方应用。它保留了聊天、群组、频道及多设备同步等核心功能，同时增加了界面自定义、消息菜单调整、时间戳显示秒等效率选项。该应用由 Kitta Ltd 开发，开发者声明不收集任何数据。",
+    "tags": ["优质软件"],
+    "downloadUrl": "http://5.175.222.202:31430/data/Nagram.apk",
+    "date": "2026-11-28"
   }
 ]
