@@ -221,6 +221,7 @@ function renderFilters() {
   const tagMenu = tagSelect.querySelector('.select-menu');
   const tagOpts = [{ v: '', label: '全部', n: DATA.length }];
   Object.keys(TAG_CLASSES).forEach((tag) => {
+    if (tag === '手机' || tag === '电脑') return; // 手机/电脑归入设备下拉，不进类别
     tagOpts.push({ v: tag, label: tag, n: counts.get(tag) || 0 });
   });
   tagMenu.innerHTML = tagOpts.map((o) =>
