@@ -2,14 +2,11 @@
 
 /* =========================================================
    残月仓库 · 前端逻辑
-   数据源：data/files.json（字段：name / description / tags / downloadUrl）
+   数据源：data/files.json（字段：name / description / tags / type / fileName）
    ========================================================= */
 
 const CONFIG = {
-  dataUrl: 'data/files.json',
-  // 下载地址留空时的回退目录：服务器上真实文件放在这里，
-  // 站点会按 files/<文件名> 拼接出下载地址。
-  downloadBase: 'files/'
+  dataUrl: 'data/files.json'
 };
 
 /* 标签名 -> CSS 类名，与《录入说明.txt》中的标签类名表保持一致 */
@@ -119,7 +116,8 @@ function normalizeEntry(raw, index) {
     name: name,
     description: pick(raw, ['description', '简介', 'desc', '说明']),
     tags: Array.from(new Set(tags)),
-    downloadUrl: pick(raw, ['downloadUrl', '下载地址', 'url', '地址']),
+    type: pick(raw, ['type']),
+    fileName: pick(raw, ['fileName']),
     date: pick(raw, ['date', '日期', 'updated', '更新时间'])
   };
 }
@@ -422,52 +420,36 @@ function closeModal() {
 }
 
 /* ---------------- 下载 ---------------- */
-/* 触发浏览器下载（同源地址带 download，保证文件名正确） */
-function triggerDownload(url, filename) {
-  const a = document.createElement('a');
-  a.href = url;
-  a.rel = 'noopener';
-  if (filename && url.indexOf('://') < 0) a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+/* 触发浏览器下载 */
+function triggerDownload(url) {
+  window.location.href = url;
 }
 
-/* 探测地址上是否真的有文件，避免点下载把整个页面跳去 404 */
-async function probeUrl(url) {
-  let res = null;
-  try {
-    res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-  } catch (err) {
-    return false;
-  }
-  if (res.ok) return true;
-  // 部分服务器不支持 HEAD，改用 GET 再探一次
-  if (res.status === 501 || res.status === 405) {
-    try {
-      const res2 = await fetch(url, { cache: 'no-store' });
-      return res2.ok;
-    } catch (err) {
-      return false;
-    }
-  }
-  return false;
-}
-
+/* 请求 PHP 获取临时链接并下载 */
 async function downloadEntry(entry) {
-  if (entry.downloadUrl) {
-    triggerDownload(entry.downloadUrl, entry.name);
+  const type = entry.type;
+  const fileName = entry.fileName;
+
+  if (!type || !fileName) {
+    toast('文件参数缺失，请联系管理员');
     return;
   }
 
-  const url = CONFIG.downloadBase + encodeURI(entry.name).replace(/#/g, '%23');
-  const ok = await probeUrl(url);
-  if (ok) {
-    triggerDownload(url, entry.name);
-    toast('下载地址未填写，已按 ' + CONFIG.downloadBase + '文件名 取到文件');
-    return;
+  try {
+    // 向后端 PHP 请求带签名的临时下载地址
+    const res = await fetch(`/get_download_url.php?type=${type}&file=${encodeURIComponent(fileName)}`);
+    const data = await res.json();
+
+    if (data.code === 200) {
+      // 拿到临时链接（如 ...?md5=xxx&expires=xxx），直接触发下载
+      triggerDownload(data.url);
+    } else {
+      toast(data.msg || '获取下载链接失败');
+    }
+  } catch (error) {
+    console.error(error);
+    toast('网络请求出错，请稍后再试');
   }
-  toast('未找到 ' + CONFIG.downloadBase + entry.name + '，请在 data/files.json 里补全 downloadUrl');
 }
 
 /* ---------------- 事件 ---------------- */
