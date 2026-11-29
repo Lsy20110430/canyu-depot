@@ -201,8 +201,8 @@ function getResults() {
 
   rows.sort((a, b) => {
     if (kws.length) return b.score - a.score;
-    const d = (b.entry.date || '').localeCompare(a.entry.date || '');
-    return d !== 0 ? d : a.entry.name.localeCompare(b.entry.name, 'zh');
+    // 默认按编号倒序：编号大的（后录入的）排最前
+    return b.entry.id.localeCompare(a.entry.id);
   });
 
   return rows.map((row) => row.entry);
