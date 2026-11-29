@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "http://5.175.222.202:31430/:path*"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "http://5.175.222.202:31430/data/:path*"
+    },
+    {
+      "source": "/client/:path*",
+      "destination": "http://5.175.222.202:31430/client/:path*"
+    }
+  ]
+}
