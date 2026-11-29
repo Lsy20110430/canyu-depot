@@ -420,7 +420,6 @@ function closeModal() {
 }
 
 /* ---------------- 下载 ---------------- */
-/* 使用 Blob 方式静默下载文件，全程停留在当前网站不跳转 */
 async function downloadEntry(entry) {
   const type = entry.type;
   const fileName = entry.fileName;
@@ -430,48 +429,12 @@ async function downloadEntry(entry) {
     return;
   }
 
-  try {
-    // 1. 先通过 Vercel 代理请求 PHP 接口，获取带签名的临时相对路径
-    const res = await fetch(`/api/get_download_url.php?type=${type}&file=${encodeURIComponent(fileName)}`);
-    const data = await res.json();
+  // 由于 Vercel 无法代理非标准端口的请求，我们直接跳转到服务端的 download.html
+  // 注意：如果你的服务端 IP 是 5.175.222.202:31430，请确保这里填写正确
+  const serverUrl = `http://5.175.222.202:31430/download.html?type=${type}&file=${encodeURIComponent(fileName)}`;
 
-    if (data.code !== 200) {
-      toast(data.msg || '获取下载链接失败');
-      return;
-    }
-
-    toast('正在下载，请稍候...');
-
-    // 2. 通过 Vercel 代理拉取真实的文件流
-    const fileRes = await fetch(data.url);
-
-    // 3. 核心防坑：如果 Nginx 拦截了请求并返回了 HTML 页面（即你的服务端 index.html）
-    const contentType = fileRes.headers.get('content-type') || '';
-    if (contentType.includes('text/html')) {
-      throw new Error('服务器拒绝了下载，可能是 Token 校验失败');
-    }
-
-    // 4. 如果没问题，把文件流转换成 Blob 二进制数据
-    const blob = await fileRes.blob();
-
-    // 5. 利用本地内存生成一个不可见的下载链接触发下载
-    const downloadUrl = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.style.display = 'none';
-    a.href = downloadUrl;
-    a.download = fileName; // 强制用真实文件名保存
-    document.body.appendChild(a);
-    a.click();
-
-    // 6. 释放内存
-    window.URL.revokeObjectURL(downloadUrl);
-    document.body.removeChild(a);
-
-    toast('下载已开始');
-  } catch (error) {
-    console.error('下载失败:', error);
-    toast(error.message || '网络请求出错，请稍后再试');
-  }
+  // 直接在当前页面跳转过去（浏览器不会报跨域错误，只是页面跳转）
+  window.location.href = serverUrl;
 }
 
 /* ---------------- 事件 ---------------- */
