@@ -436,12 +436,13 @@ async function downloadEntry(entry) {
   }
 
   try {
-    // 向后端 PHP 请求带签名的临时下载地址
-    const res = await fetch(`/get_download_url.php?type=${type}&file=${encodeURIComponent(fileName)}`);
+    // 【核心修改】：路径加上 /api，通过 Vercel 代理请求，避免 HTTPS 拦截 HTTP
+    const res = await fetch(`/api/get_download_url.php?type=${type}&file=${encodeURIComponent(fileName)}`);
     const data = await res.json();
 
     if (data.code === 200) {
-      // 拿到临时链接（如 ...?md5=xxx&expires=xxx），直接触发下载
+      // PHP 现在返回的是相对路径（/data/xxx?md5=...），
+      // 浏览器会自动拼接到当前 Vercel 域名下，再次通过代理下载
       triggerDownload(data.url);
     } else {
       toast(data.msg || '获取下载链接失败');
