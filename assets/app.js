@@ -429,11 +429,8 @@ async function downloadEntry(entry) {
     return;
   }
 
-  // 由于 Vercel 无法代理非标准端口的请求，我们直接跳转到服务端的 download.html
-  // 注意：如果你的服务端 IP 是 5.175.222.202:31430，请确保这里填写正确
+  // 直接跳转到服务器上的 download.php
   const serverUrl = `http://5.175.222.202:31430/download.html?type=${type}&file=${encodeURIComponent(fileName)}`;
-
-  // 直接在当前页面跳转过去（浏览器不会报跨域错误，只是页面跳转）
   window.location.href = serverUrl;
 }
 
