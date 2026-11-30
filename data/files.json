@@ -14,4 +14,5 @@
   {"name":"紫罗兰工具箱","description":"紫罗兰工具箱是面向Android的多功能刷机工具，覆盖小米、OPPO、一加等品牌，提供线刷、9008刷写、分区读写及救砖等约110项功能，适合进阶玩机用户。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"紫罗兰工具箱.zip","date":"2026-11-29"},
   {"name":"一加全能工具箱22.0","description":"一加全能工具箱22.0是一加手机专用的PC端工具，由大侠阿木开发，支持一键Root、刷入Magisk/KernelSU、解BL锁及降级等操作，版本号确认为v22.0。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"一加全能工具箱22.0.exe","date":"2026-11-29"},
   {"name":"Via","description":"Via是一款主打极简轻快的安卓浏览器，安装包不足0.5MB，无新闻推送和后台打扰。它支持广告拦截、无痕模式、脚本扩展及主页自定义，适合追求纯粹浏览体验的用户。","tags":["优质软件","手机"],"type":"data","fileName":"Via.apk","date":"2026-11-29"}
+  ,{"name":"SuperImage Pro","description":"SuperImage Pro 是一款主打设备端 AI 处理的图像增强工具。它支持最高 16 倍无损放大、老照片上色与修复、人像增强及背景移除，全程本地运行无需联网，注重隐私保护。","tags":["优质软件","手机"],"type":"data","fileName":"SuperImage_Pro.apk","date":"2026-11-30"}
 ]
