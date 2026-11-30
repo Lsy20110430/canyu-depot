@@ -1,23 +1,186 @@
 [
-  {"name":"SukiSU_Nova","description":"SukiSU_Novo 原名：SukiSU_Ultra，是一款基于 KernelSU 分叉的 Android 内核级 Root 管理器，支持 GKI 与非 GKI 设备（最低 4.14+）。它提供 App Profile 按应用精细控制权限，并集成 KPM 内核模块支持，适合需要底层定制与 Root 隐藏的用户。","tags":["管理器","玩机工具","root","手机"],"type":"data","fileName":"SukiSU_Nova.apk","date":"2026-11-28"},
-  {"name":"KernelSU","description":"KernelSU 是一款 Android 内核级 Root 方案，直接在内核空间授予权限，检测难度高于 Magisk。它提供白名单访问控制与可定制的 su 权限，模块功能需依赖社区 Metamodule 实现。","tags":["管理器","玩机工具","root","手机"],"type":"data","fileName":"KernelSU.apk","date":"2026-11-27"},
-  {"name":"橘子7·提权","description":"橘子7·提权 是一款针对 vivo OriginOS 7 系统适配的临时 Root 工具，原理与其他同类工具一致，均利用系统漏洞获取临时权限，重启后失效，免解锁 BL，适合需要短期提权调试的用户。","tags":["刷机工具","root","手机"],"type":"data","fileName":"橘子7·提权.apk","date":"2026-11-27"},
-  {"name":"Shizuku","description":"Shizuku 是一款开源工具，通过 ADB 或 Root 启动一个服务进程，让普通应用间接获得 ADB 级别的系统 API 调用能力。它本身不破解系统，需每次重启后重新激活，适合免 Root 场景下的应用管理、权限控制等需求。","tags":["玩机工具","免root","手机"],"type":"data","fileName":"Shizuku.apk","date":"2026-11-27"},
-  {"name":"Folia","description":"Folia 是一款以全屏沉浸式歌词为核心的开源音乐播放器，支持网易云、QQ音乐、酷狗及本地音乐库，提供智能歌词匹配与 AI 主题生成。主要面向桌面端（Windows/macOS/Linux），该移动端为社区移植版本。","tags":["优质软件","手机"],"type":"data","fileName":"Folia.apk","date":"2026-11-28"},
-  {"name":"KA Music","description":"KA Music 是一款基于 Flutter 开发的开源第三方音乐客户端，采用 MIT 协议，无广告。它通过第三方接口获取数据，支持酷狗与网易云双源搜索、多音质播放及跨平台歌单导入，仅供学习交流使用。","tags":["优质软件","手机"],"type":"data","fileName":"KA_Music.apk","date":"2026-11-28"},
-  {"name":"MT管理器","description":"MT管理器是一款Android平台的文件管理与APK逆向修改工具，由南京州游网络科技有限公司开发。它以双窗口操作模式为特色，除基础文件管理外，还集成DEX/ARSC编辑、APK签名与去校验等逆向功能。","tags":["管理器","玩机工具","免root","手机"],"type":"data","fileName":"MT管理器.apk","date":"2026-11-28"},
-  {"name":"Nagram","description":"Nagram 是一款基于 Telegram 的第三方即时通讯客户端，并非 Telegram 官方应用。它保留了聊天、群组、频道及多设备同步等核心功能，同时增加了界面自定义、消息菜单调整、时间戳显示秒等效率选项。该应用由 Kitta Ltd 开发，开发者声明不收集任何数据。","tags":["优质软件","手机"],"type":"data","fileName":"Nagram.apk","date":"2026-11-28"},
-  {"name":"Myri","description":"原名：萌娘百科。退网许久，但又回归的一款老牌游戏辅助，目前支持[和平，手瓦]。无需root，即下即用。无需卡密，注册即用。支持正版，官方频道：@mhyllyt","tags":["游戏辅助","手机"],"type":"data","fileName":"Myri.apk","date":"2026-11-28"},
-  {"name":"贫民窟直装","description":"直装有旁路，没必要自己配防，配了反而更容易禁网。除非你要开的功能很多，才需要另配\n地铁需要把游戏帧率改为高才能不拉回","tags":["游戏辅助","手机"],"type":"data","fileName":"贫民窟直装.zip","date":"2026-11-28"},
-  {"name":"搞机助手","description":"搞机助手是一款Android刷机辅助工具，需连接电脑使用，主要提供Root、激活及刷机等操作，适合有一定基础的玩机用户。注意与同名但功能完全不同的手机管理类应用区分，此处指刷机专用版本。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"搞机助手.zip","date":"2026-11-29"},
-  {"name":"鸿蒙工具箱","description":"鸿蒙工具箱专为华为鸿蒙系统设计，通过ADB连接实现垃圾清理、启动项管理、服务禁用及系统优化等功能，帮助用户深度管理鸿蒙设备。","tags":["玩机工具","电脑"],"type":"client","fileName":"鸿蒙工具箱.zip","date":"2026-11-29"},
-  {"name":"紫罗兰工具箱","description":"紫罗兰工具箱是面向Android的多功能刷机工具，覆盖小米、OPPO、一加等品牌，提供线刷、9008刷写、分区读写及救砖等约110项功能，适合进阶玩机用户。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"紫罗兰工具箱.zip","date":"2026-11-29"},
-  {"name":"一加全能工具箱22.0","description":"一加全能工具箱22.0是一加手机专用的PC端工具，由大侠阿木开发，支持一键Root、刷入Magisk/KernelSU、解BL锁及降级等操作，版本号确认为v22.0。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"一加全能工具箱22.0.exe","date":"2026-11-29"},
-  {"name":"Via","description":"Via是一款主打极简轻快的安卓浏览器，安装包不足0.5MB，无新闻推送和后台打扰。它支持广告拦截、无痕模式、脚本扩展及主页自定义，适合追求纯粹浏览体验的用户。","tags":["优质软件","手机"],"type":"data","fileName":"Via.apk","date":"2026-11-29"}
-  ,{"name":"SuperImage Pro","description":"SuperImage Pro 是一款主打设备端 AI 处理的图像增强工具。它支持最高 16 倍无损放大、老照片上色与修复、人像增强及背景移除，全程本地运行无需联网，注重隐私保护。","tags":["优质软件","手机"],"type":"data","fileName":"SuperImage_Pro.apk","date":"2026-11-30"}
-  ,{"name":"OXO拦截[三角洲]","description":"自研 Hosts 域名拦截，持续更新最新域名。立即切断封控数据，降低封控拉闸概率，减少重罚概率，减少十年、追封处罚。精准屏蔽上报，减少误拦截导致闪退报错。\n公益卡密：@OXOLJ6 局内开启拦截","tags":["游戏辅助","优质软件","手机"],"type":"data","fileName":"OXO公益拦截[三角洲].zip","date":"2026-11-30"}
-  ,{"name":"XOX拦截[和平精英]","description":"封控域名拦截、上报链路阻断规则集。域名白名单、过滤、增强稳定。定期更新包、重复域名去除配置。\n仅适配和平精英\n公益卡密 OXOLJ6 大厅或局内开","tags":["游戏辅助","优质软件","手机"],"type":"data","fileName":"XOX公益拦截[和平精英].zip","date":"2026-11-30"}
-  ,{"name":"Qivomo","description":"Qivomo 是一款安卓本地输入映射工具，借助 Shizuku 将键鼠操作转为触屏事件，实现用 WASD 移动、鼠标瞄准。它不修改游戏文件或内存，适用于单机游戏、模拟器及辅助操作，不建议用于竞技对战。","tags":["优质软件","手机"],"type":"data","fileName":"Qivomo.apk","date":"2026-11-30"}
-  ,{"name":"Geek","description":"Geek（全称 Geek Uninstaller）是一款 Windows 平台免费、单文件免安装的软件卸载工具。它能调用程序自带卸载器，并在完成后扫描并清理残留的文件、文件夹及注册表项，也支持强制卸载顽固软件。\n注意：个人使用免费，高级功能（如实时监控、启动项管理）需付费版。","tags":["优质软件","电脑"],"type":"client","fileName":"geek.zip","date":"2026-11-30"}
-  ,{"name":"游龙工具","description":"一个防锁机工具，现包含了各种实用功能，防锁机功能也日益增强。\n支持正版，官网：youlongtool.com","tags":["玩具工具","优质软件","手机"],"type":"data","fileName":"游龙工具.apk","date":"2026-11-30"}
+  {
+    "name": "SukiSU_Nova",
+    "description": "SukiSU_Nova 原名：SukiSU_Ultra，是一款基于 KernelSU 分叉的 Android 内核级 Root 管理器，支持 GKI 与非 GKI 设备（最低 4.14+）。它提供 App Profile 按应用精细控制权限，并集成 KPM 内核模块支持，适合需要底层定制与 Root 隐藏的用户。",
+    "tags": ["管理器", "玩机工具", "root", "手机"],
+    "type": "data",
+    "fileName": "SukiSU_Nova.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "KernelSU",
+    "description": "KernelSU 是一款 Android 内核级 Root 方案，直接在内核空间授予权限，检测难度高于 Magisk。它提供白名单访问控制与可定制的 su 权限，模块功能需依赖社区 Metamodule 实现。",
+    "tags": ["管理器", "玩机工具", "root", "手机"],
+    "type": "data",
+    "fileName": "KernelSU.apk",
+    "date": "2026-11-27"
+  },
+  {
+    "name": "橘子7·提权",
+    "description": "橘子7·提权 是一款针对 vivo OriginOS 7 系统适配的临时 Root 工具，原理与其他同类工具一致，均利用系统漏洞获取临时权限，重启后失效，免解锁 BL，适合需要短期提权调试的用户。",
+    "tags": ["刷机工具", "root", "手机"],
+    "type": "data",
+    "fileName": "橘子7·提权.apk",
+    "date": "2026-11-27"
+  },
+  {
+    "name": "Shizuku",
+    "description": "Shizuku 是一款开源工具，通过 ADB 或 Root 启动一个服务进程，让普通应用间接获得 ADB 级别的系统 API 调用能力。它本身不破解系统，需每次重启后重新激活，适合免 Root 场景下的应用管理、权限控制等需求。",
+    "tags": ["玩机工具", "免root", "手机"],
+    "type": "data",
+    "fileName": "Shizuku.apk",
+    "date": "2026-11-27"
+  },
+  {
+    "name": "Folia",
+    "description": "Folia 是一款以全屏沉浸式歌词为核心的开源音乐播放器，支持网易云、QQ音乐、酷狗及本地音乐库，提供智能歌词匹配与 AI 主题生成。主要面向桌面端（Windows/macOS/Linux），该移动端为社区移植版本。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "Folia.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "KA Music",
+    "description": "KA Music 是一款基于 Flutter 开发的开源第三方音乐客户端，采用 MIT 协议，无广告。它通过第三方接口获取数据，支持酷狗与网易云双源搜索、多音质播放及跨平台歌单导入，仅供学习交流使用。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "KA_Music.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "MT管理器",
+    "description": "MT管理器是一款Android平台的文件管理与APK逆向修改工具，由南京州游网络科技有限公司开发。它以双窗口操作模式为特色，除基础文件管理外，还集成DEX/ARSC编辑、APK签名与去校验等逆向功能。",
+    "tags": ["管理器", "玩机工具", "免root", "手机"],
+    "type": "data",
+    "fileName": "MT管理器.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "Nagram",
+    "description": "Nagram 是一款基于 Telegram 的第三方即时通讯客户端，并非 Telegram 官方应用。它保留了聊天、群组、频道及多设备同步等核心功能，同时增加了界面自定义、消息菜单调整、时间戳显示秒等效率选项。该应用由 Kitta Ltd 开发，开发者声明不收集任何数据。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "Nagram.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "Myri",
+    "description": "原名：萌娘百科。退网许久，但又回归的一款老牌游戏辅助，目前支持[和平，手瓦]。无需root，即下即用。无需卡密，注册即用。支持正版，官方频道：@mhyllyt",
+    "tags": ["游戏辅助", "手机"],
+    "type": "data",
+    "fileName": "Myri.apk",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "贫民窟直装",
+    "description": "直装有旁路，没必要自己配防，配了反而更容易禁网。除非你要开的功能很多，才需要另配\n地铁需要把游戏帧率改为高才能不拉回",
+    "tags": ["游戏辅助", "手机"],
+    "type": "data",
+    "fileName": "贫民窟直装.zip",
+    "date": "2026-11-28"
+  },
+  {
+    "name": "搞机助手",
+    "description": "搞机助手是一款Android刷机辅助工具，需连接电脑使用，主要提供Root、激活及刷机等操作，适合有一定基础的玩机用户。注意与同名但功能完全不同的手机管理类应用区分，此处指刷机专用版本。",
+    "tags": ["刷机工具", "root", "电脑"],
+    "type": "client",
+    "fileName": "搞机助手.zip",
+    "date": "2026-11-29"
+  },
+  {
+    "name": "鸿蒙工具箱",
+    "description": "鸿蒙工具箱专为华为鸿蒙系统设计，通过ADB连接实现垃圾清理、启动项管理、服务禁用及系统优化等功能，帮助用户深度管理鸿蒙设备。",
+    "tags": ["玩机工具", "电脑"],
+    "type": "client",
+    "fileName": "鸿蒙工具箱.zip",
+    "date": "2026-11-29"
+  },
+  {
+    "name": "紫罗兰工具箱",
+    "description": "紫罗兰工具箱是面向Android的多功能刷机工具，覆盖小米、OPPO、一加等品牌，提供线刷、9008刷写、分区读写及救砖等约110项功能，适合进阶玩机用户。",
+    "tags": ["刷机工具", "root", "电脑"],
+    "type": "client",
+    "fileName": "紫罗兰工具箱.zip",
+    "date": "2026-11-29"
+  },
+  {
+    "name": "一加全能工具箱22.0",
+    "description": "一加全能工具箱22.0是一加手机专用的PC端工具，由大侠阿木开发，支持一键Root、刷入Magisk/KernelSU、解BL锁及降级等操作，版本号确认为v22.0。",
+    "tags": ["刷机工具", "root", "电脑"],
+    "type": "client",
+    "fileName": "一加全能工具箱22.0.exe",
+    "date": "2026-11-29"
+  },
+  {
+    "name": "Via",
+    "description": "Via是一款主打极简轻快的安卓浏览器，安装包不足0.5MB，无新闻推送和后台打扰。它支持广告拦截、无痕模式、脚本扩展及主页自定义，适合追求纯粹浏览体验的用户。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "Via.apk",
+    "date": "2026-11-29"
+  },
+  {
+    "name": "SuperImage Pro",
+    "description": "SuperImage Pro 是一款主打设备端 AI 处理的图像增强工具。它支持最高 16 倍无损放大、老照片上色与修复、人像增强及背景移除，全程本地运行无需联网，注重隐私保护。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "SuperImage_Pro.apk",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "OXO拦截[三角洲]",
+    "description": "自研 Hosts 域名拦截，持续更新最新域名。立即切断封控数据，降低封控拉闸概率，减少重罚概率，减少十年、追封处罚。精准屏蔽上报，减少误拦截导致闪退报错。\n公益卡密：@OXOLJ6 局内开启拦截",
+    "tags": ["游戏辅助", "优质软件", "手机"],
+    "type": "data",
+    "fileName": "OXO公益拦截[三角洲].zip",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "XOX拦截[和平精英]",
+    "description": "封控域名拦截、上报链路阻断规则集。域名白名单、过滤、增强稳定。定期更新包、重复域名去除配置。\n仅适配和平精英\n公益卡密 OXOLJ6 大厅或局内开",
+    "tags": ["游戏辅助", "优质软件", "手机"],
+    "type": "data",
+    "fileName": "XOX公益拦截[和平精英].zip",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "Qivomo",
+    "description": "Qivomo 是一款安卓本地输入映射工具，借助 Shizuku 将键鼠操作转为触屏事件，实现用 WASD 移动、鼠标瞄准。它不修改游戏文件或内存，适用于单机游戏、模拟器及辅助操作，不建议用于竞技对战。",
+    "tags": ["优质软件", "手机"],
+    "type": "data",
+    "fileName": "Qivomo.apk",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "Geek",
+    "description": "Geek（全称 Geek Uninstaller）是一款 Windows 平台免费、单文件免安装的软件卸载工具。它能调用程序自带卸载器，并在完成后扫描并清理残留的文件、文件夹及注册表项，也支持强制卸载顽固软件。\n注意：个人使用免费，高级功能（如实时监控、启动项管理）需付费版。",
+    "tags": ["优质软件", "电脑"],
+    "type": "client",
+    "fileName": "geek.zip",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "游龙工具",
+    "description": "一个防锁机工具，现包含了各种实用功能，防锁机功能也日益增强。\n支持正版，官网：youlongtool.com",
+    "tags": ["玩机工具", "优质软件", "手机"],
+    "type": "data",
+    "fileName": "游龙工具.apk",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "绫波丽装载机[手瓦]",
+    "description": "绫波丽装载机是一款面向手游的辅助工具，主打拦截稳定性与运行环境优化，内置识别辅助、快捷操作等实用功能面板。\n公益卡密：D0C2A2311B3A898A5C91D2B84D741937\n支持官方：@LBLMOD",
+    "tags": ["游戏辅助", "手机"],
+    "type": "data",
+    "fileName": "绫波丽[手瓦].apk",
+    "date": "2026-11-30"
+  },
+  {
+    "name": "LV容器[手瓦]",
+    "description": "由 LV 制作。LV 主内核副直装，但是效果依旧很给力\n使用方法：\n打开容器导入无畏契约 即可使用\n支持官方：@LV520A3",
+    "tags": ["游戏辅助", "手机"],
+    "type": "data",
+    "fileName": "LV容器[手瓦].apk",
+    "date": "2026-11-30"
+  }
 ]
