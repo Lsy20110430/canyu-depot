@@ -15,4 +15,6 @@
   {"name":"一加全能工具箱22.0","description":"一加全能工具箱22.0是一加手机专用的PC端工具，由大侠阿木开发，支持一键Root、刷入Magisk/KernelSU、解BL锁及降级等操作，版本号确认为v22.0。","tags":["刷机工具","root","电脑"],"type":"client","fileName":"一加全能工具箱22.0.exe","date":"2026-11-29"},
   {"name":"Via","description":"Via是一款主打极简轻快的安卓浏览器，安装包不足0.5MB，无新闻推送和后台打扰。它支持广告拦截、无痕模式、脚本扩展及主页自定义，适合追求纯粹浏览体验的用户。","tags":["优质软件","手机"],"type":"data","fileName":"Via.apk","date":"2026-11-29"}
   ,{"name":"SuperImage Pro","description":"SuperImage Pro 是一款主打设备端 AI 处理的图像增强工具。它支持最高 16 倍无损放大、老照片上色与修复、人像增强及背景移除，全程本地运行无需联网，注重隐私保护。","tags":["优质软件","手机"],"type":"data","fileName":"SuperImage_Pro.apk","date":"2026-11-30"}
+  ,{"name":"OXO拦截[三角洲]","description":"自研 Hosts 域名拦截，持续更新最新域名。立即切断封控数据，降低封控拉闸概率，减少重罚概率，减少十年、追封处罚。精准屏蔽上报，减少误拦截导致闪退报错。\n公益卡密：@OXOLJ6 局内开启拦截","tags":["游戏辅助","优质软件","手机"],"type":"data","fileName":"OXO公益拦截[三角洲].zip","date":"2026-11-30"}
+  ,{"name":"XOX拦截[和平精英]","description":"封控域名拦截、上报链路阻断规则集。域名白名单、过滤、增强稳定。定期更新包、重复域名去除配置。\n仅适配和平精英\n公益卡密 OXOLJ6 大厅或局内开","tags":["游戏辅助","优质软件","手机"],"type":"data","fileName":"XOX公益拦截[和平精英].zip","date":"2026-11-30"}
 ]
